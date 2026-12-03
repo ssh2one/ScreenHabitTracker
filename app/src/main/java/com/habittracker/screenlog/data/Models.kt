@@ -1,5 +1,7 @@
 package com.habittracker.screenlog.data
 
+import android.content.Context
+import com.habittracker.screenlog.R
 import java.time.LocalDate
 
 object EventTypes {
@@ -32,6 +34,13 @@ data class ScreenSession(
 ) {
     val durationMs: Long
         get() = (endTime - startTime).coerceAtLeast(0L)
+
+    val isQuickGlance: Boolean
+        get() = !isOngoing && durationMs in 1L..QUICK_GLANCE_THRESHOLD_MS
+
+    companion object {
+        const val QUICK_GLANCE_THRESHOLD_MS = 30_000L
+    }
 }
 
 data class SleepEstimate(
@@ -51,6 +60,9 @@ data class DailyReport(
     val totalPickups: Int
         get() = sessions.size
 
+    val quickGlanceCount: Int
+        get() = sessions.count { it.isQuickGlance }
+
     val totalScreenTimeMs: Long
         get() = sessions.sumOf { it.durationMs }
 
@@ -69,14 +81,36 @@ data class DailyReport(
     }
 }
 
-fun formatDuration(ms: Long): String {
+data class SleepDayPoint(
+    val date: LocalDate,
+    val estimate: SleepEstimate?
+)
+
+data class BedtimeCulprit(
+    val packageName: String,
+    val appName: String,
+    val totalDurationMs: Long,
+    val nightsCount: Int,
+    val totalTrackedNights: Int
+)
+
+data class InsightsSummary(
+    val todayReport: DailyReport,
+    val sleepHistory7d: List<SleepDayPoint>,
+    val hourlyTodayMs: LongArray,
+    val hourly7dAvgMs: LongArray,
+    val totalQuickGlances7d: Int,
+    val bedtimeCulprits: List<BedtimeCulprit>
+)
+
+fun formatDuration(context: Context, ms: Long): String {
     val totalSec = (ms / 1000L).coerceAtLeast(0L)
     val hours = totalSec / 3600
     val minutes = (totalSec % 3600) / 60
     val seconds = totalSec % 60
     return when {
-        hours > 0 -> "${hours}小时${minutes}分"
-        minutes > 0 -> "${minutes}分${seconds}秒"
-        else -> "${seconds}秒"
+        hours > 0 -> context.getString(R.string.dur_hm, hours, minutes)
+        minutes > 0 -> context.getString(R.string.dur_ms, minutes, seconds)
+        else -> context.getString(R.string.dur_s, seconds)
     }
 }

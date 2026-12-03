@@ -1,15 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#1E3A5F</color>
-    <color name="primary_container">#DCE7F5</color>
+    <color name="primary">#3B5BDB</color>
+    <color name="primary_container">#E8EEFF</color>
     <color name="on_primary">#FFFFFF</color>
-    <color name="accent">#2A7B6F</color>
-    <color name="surface_bg">#F5F7FA</color>
+    <color name="accent">#0F766E</color>
+    <color name="accent_soft">#CCFBF1</color>
+    <color name="sleep_bar">#4F46E5</color>
+    <color name="sleep_bar_track">#EEF2F7</color>
+    <color name="heat_low">#CBD5E1</color>
+    <color name="heat_mid">#5EEAD4</color>
+    <color name="heat_high">#0D9488</color>
+    <color name="late_night">#D97706</color>
+    <color name="late_night_soft">#FEF3C7</color>
+    <color name="surface_bg">#F4F6FA</color>
+    <color name="header_bg">#FFFFFF</color>
     <color name="card_bg">#FFFFFF</color>
-    <color name="card_border">#E2E8F0</color>
-    <color name="text_primary">#1A202C</color>
+    <color name="card_border">#E5EAF2</color>
+    <color name="divider">#EDF1F7</color>
+    <color name="text_primary">#111827</color>
     <color name="text_secondary">#64748B</color>
+    <color name="text_tertiary">#94A3B8</color>
     <color name="warn_bg">#FEF3C7</color>
     <color name="warn_text">#92400E</color>
-    <color name="ic_launcher_bg">#1E3A5F</color>
+    <color name="nav_bg">#FFFFFF</color>
+    <color name="ic_launcher_bg">#1E293B</color>
 </resources>

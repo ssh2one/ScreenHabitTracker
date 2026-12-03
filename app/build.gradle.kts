@@ -11,13 +11,27 @@ android {
         applicationId = "com.habittracker.screenlog"
         minSdk = 29
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "2.0.0"
+    }
+
+    signingConfigs {
+        create("fixedPersonal") {
+            storeFile = file("fixed-personal.keystore")
+            storePassword = "screenlog2026"
+            keyAlias = "screenlog"
+            keyPassword = "screenlog2026"
+            storeType = "PKCS12"
+        }
     }
 
     buildTypes {
-        release {
+        getByName("debug") {
+            signingConfig = signingConfigs.getByName("fixedPersonal")
+        }
+        getByName("release") {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("fixedPersonal")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

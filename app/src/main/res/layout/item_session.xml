@@ -5,7 +5,7 @@
     android:layout_marginBottom="8dp"
     android:background="@drawable/bg_card"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="13dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -20,19 +20,33 @@
             android:layout_weight="1"
             android:text="08:12:05 → 08:25:40"
             android:textColor="@color/text_primary"
-            android:textSize="15sp"
+            android:textSize="14sp"
             android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvQuickBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_pill_amber"
+            android:paddingHorizontal="7dp"
+            android:paddingVertical="2dp"
+            android:text="@string/session_quick_badge"
+            android:textColor="@color/late_night"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/tvDurationBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_badge"
+            android:background="@drawable/bg_pill_primary"
             android:paddingHorizontal="8dp"
             android:paddingVertical="3dp"
-            android:text="13分35秒"
+            android:text="13m 35s"
             android:textColor="@color/primary"
-            android:textSize="12sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -41,9 +55,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:text="息屏前：微信 (8分12秒)"
         android:textColor="@color/accent"
-        android:textSize="13sp"
+        android:textSize="12sp"
         android:textStyle="bold" />
 
     <TextView
@@ -52,7 +65,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:lineSpacingExtra="2dp"
-        android:text="微信 8分12秒 · 浏览器 4分05秒"
         android:textColor="@color/text_secondary"
         android:textSize="12sp" />
 

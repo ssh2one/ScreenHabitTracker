@@ -1,4 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">屏幕作息记录</string>
+    <string name="app_name">Screen Rhythm</string>
+    <string name="badge_offline">100% Offline</string>
+    <string name="tab_insights">Insights</string>
+    <string name="tab_timeline">Timeline</string>
+    <string name="btn_sync">Sync</string>
+    <string name="btn_more">Menu</string>
+    <string name="perm_banner_text">Enable \"Usage Access\" to read system screen &amp; app logs locally</string>
+    <string name="btn_grant">Grant</string>
+    <string name="toast_grant_first">Please grant Usage Access first</string>
+    <string name="toast_sync_done">Synced: +%1$d new events</string>
+
+    <string name="card_last_sleep_title">LAST NIGHT\'S SLEEP</string>
+    <string name="sleep_no_data">No 2h+ overnight screen-off window yet</string>
+    <string name="sleep_range_fmt">Bed %1$s  →  Wake %2$s</string>
+    <string name="sleep_brief_fmt">%1$d brief glance</string>
+    <string name="sleep_brief_plural_fmt">%1$d brief glances</string>
+    <string name="sleep_clean_night">Uninterrupted</string>
+
+    <string name="kpi_screen_time">Screen Time</string>
+    <string name="kpi_pickups">Pickups</string>
+    <string name="kpi_quick_glances">Glances &lt;30s</string>
+    <string name="kpi_quick_pct_fmt">%1$d (%2$d%%)</string>
+
+    <string name="card_sleep_trend_title">7-Day Sleep &amp; Wake Rhythm</string>
+    <string name="card_sleep_trend_sub">Overnight longest screen-off (20:00–14:00) · dashed line = 00:00</string>
+    <string name="chart_no_sleep_data">Use for 1–2 nights to visualize sleep rhythm</string>
+
+    <string name="card_heatmap_title">24-Hour Screen Activity</string>
+    <string name="card_heatmap_sub">Amber bars mark late-night usage (00:00–05:00)</string>
+    <string name="heatmap_mode_today">Today</string>
+    <string name="heatmap_mode_7d">7-Day Avg</string>
+    <string name="heatmap_summary_fmt">Peak hour: %1$02d:00 (%2$s) · Quick glances &lt;30s: %3$d</string>
+    <string name="heatmap_empty">No screen activity recorded yet</string>
+
+    <string name="card_culprits_title">Bedtime Culprits (Last 7 Days)</string>
+    <string name="card_culprits_sub">Apps used in the final 30 min before sleep</string>
+    <string name="culprits_empty">No bedtime app records yet</string>
+    <string name="culprits_meta_fmt">%1$s · %2$d/%3$d nights</string>
+
+    <string name="btn_prev_day">◀ Prev</string>
+    <string name="btn_next_day">Next ▶</string>
+    <string name="date_today_suffix"> (Today)</string>
+    <string name="date_yesterday_suffix"> (Yesterday)</string>
+    <string name="timeline_summary_fmt">Pickups: %1$d  ·  &lt;30s glances: %2$d  ·  Total: %3$s</string>
+    <string name="sync_footer_fmt">%1$d local events stored · Auto-syncs every 6h · Zero network permission</string>
+    <string name="timeline_empty">No screen sessions on this day.\nTap Sync at the top right to pull system logs.</string>
+
+    <string name="session_ongoing">Active</string>
+    <string name="session_quick_badge">Quick &lt;30s</string>
+    <string name="session_last_app_fmt">Before off: %1$s (%2$s)</string>
+    <string name="session_last_app_none">Before off: Lock screen / Home only</string>
+    <string name="session_no_apps">No third-party apps opened</string>
+
+    <string name="menu_language">Language / 语言</string>
+    <string name="menu_export_csv">Export CSV (Excel)</string>
+    <string name="menu_backup_json">Backup Database (JSON)</string>
+    <string name="menu_restore_json">Restore Database (JSON)</string>
+
+    <string name="dialog_lang_title">App Language</string>
+    <string name="lang_system">Follow System</string>
+    <string name="lang_en">English</string>
+    <string name="lang_zh">简体中文</string>
+
+    <string name="dialog_export_title">Export CSV (UTF-8 BOM)</string>
+    <string name="export_opt_timeline">Screen Timeline CSV (every unlock &amp; app)</string>
+    <string name="export_opt_summary">Daily Rhythm Summary CSV (sleep + pickups + top 3)</string>
+    <string name="toast_export_ok">CSV exported successfully</string>
+    <string name="toast_export_fail">Export failed, please retry</string>
+    <string name="toast_backup_ok">Backup saved (%1$d events)</string>
+    <string name="toast_backup_fail">Backup failed</string>
+    <string name="toast_restore_ok">Restored: +%1$d new events merged</string>
+    <string name="toast_restore_fail">Restore failed: invalid backup file</string>
+
+    <string name="dur_hm">%1$dh %2$dm</string>
+    <string name="dur_ms">%1$dm %2$ds</string>
+    <string name="dur_s">%1$ds</string>
+    <string name="sys_screen">Screen</string>
+    <string name="csv_lock_home">Lock/Home</string>
+    <string name="csv_active">Active</string>
+    <string name="csv_no_data">N/A</string>
 </resources>

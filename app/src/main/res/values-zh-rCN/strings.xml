@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">屏幕作息</string>
+    <string name="badge_offline">100% 离线</string>
+    <string name="tab_insights">洞察</string>
+    <string name="tab_timeline">时间轴</string>
+    <string name="btn_sync">同步</string>
+    <string name="btn_more">更多</string>
+    <string name="perm_banner_text">需要开启「使用情况访问权限」以在本地读取开息屏与 App 日志</string>
+    <string name="btn_grant">去授权</string>
+    <string name="toast_grant_first">请先开启「使用情况访问权限」</string>
+    <string name="toast_sync_done">同步完成，新增 %1$d 条系统事件</string>
+
+    <string name="card_last_sleep_title">昨晚睡眠估算</string>
+    <string name="sleep_no_data">暂无完整夜间息屏区间（需至少连续息屏 2 小时）</string>
+    <string name="sleep_range_fmt">入睡 %1$s  →  起床 %2$s</string>
+    <string name="sleep_brief_fmt">夜间短亮屏 %1$d 次</string>
+    <string name="sleep_brief_plural_fmt">夜间短亮屏 %1$d 次</string>
+    <string name="sleep_clean_night">整晚无打断</string>
+
+    <string name="kpi_screen_time">今日亮屏</string>
+    <string name="kpi_pickups">亮屏次数</string>
+    <string name="kpi_quick_glances">短摸机 &lt;30秒</string>
+    <string name="kpi_quick_pct_fmt">%1$d次 (%2$d%%)</string>
+
+    <string name="card_sleep_trend_title">近 7 天入睡 / 起床波动</string>
+    <string name="card_sleep_trend_sub">前晚 20:00–次日 14:00 最长息屏 · 虚线为 00:00 零点</string>
+    <string name="chart_no_sleep_data">连续使用 1–2 晚后即可生成睡眠波动图</string>
+
+    <string name="card_heatmap_title">24 小时亮屏分布带</string>
+    <string name="card_heatmap_sub">琥珀色柱条代表深夜活跃时段（00:00–05:00）</string>
+    <string name="heatmap_mode_today">今日</string>
+    <string name="heatmap_mode_7d">近7日均</string>
+    <string name="heatmap_summary_fmt">最高频时段：%1$02d:00（%2$s） · 30秒内短摸机 %3$d 次</string>
+    <string name="heatmap_empty">暂无亮屏分布数据</string>
+
+    <string name="card_culprits_title">睡前罪魁祸首榜（近 7 天）</string>
+    <string name="card_culprits_sub">统计每晚入睡前最后 30 分钟停留最久的 App</string>
+    <string name="culprits_empty">暂无睡前 30 分钟内的 App 记录</string>
+    <string name="culprits_meta_fmt">%1$s · %2$d/%3$d 晚</string>
+
+    <string name="btn_prev_day">◀ 前一天</string>
+    <string name="btn_next_day">后一天 ▶</string>
+    <string name="date_today_suffix"> (今天)</string>
+    <string name="date_yesterday_suffix"> (昨天)</string>
+    <string name="timeline_summary_fmt">亮屏 %1$d 次  ·  &lt;30秒短摸机 %2$d 次  ·  累计 %3$s</string>
+    <string name="sync_footer_fmt">本地已存 %1$d 条事件 · 每 6 小时增量同步 · 无联网权限</string>
+    <string name="timeline_empty">该日期暂无亮屏记录\n可点击右上角「同步」拉取系统日志</string>
+
+    <string name="session_ongoing">亮屏中</string>
+    <string name="session_quick_badge">短摸机 &lt;30s</string>
+    <string name="session_last_app_fmt">息屏前：%1$s（%2$s）</string>
+    <string name="session_last_app_none">息屏前：仅亮屏 / 桌面查看</string>
+    <string name="session_no_apps">本次亮屏未打开第三方应用</string>
+
+    <string name="menu_language">切换语言 / Language</string>
+    <string name="menu_export_csv">导出 CSV（Excel 分析）</string>
+    <string name="menu_backup_json">一键备份数据（JSON）</string>
+    <string name="menu_restore_json">从备份恢复数据（JSON）</string>
+
+    <string name="dialog_lang_title">选择界面语言</string>
+    <string name="lang_system">跟随系统</string>
+    <string name="lang_en">English</string>
+    <string name="lang_zh">简体中文</string>
+
+    <string name="dialog_export_title">选择导出内容（UTF-8 BOM，Excel 不乱码）</string>
+    <string name="export_opt_timeline">亮屏时间轴明细 CSV（每次开/关屏与 App 时长）</string>
+    <string name="export_opt_summary">每日作息汇总 CSV（睡眠估算 + 摸机次数 + Top3）</string>
+    <string name="toast_export_ok">CSV 导出成功</string>
+    <string name="toast_export_fail">导出失败，请重试</string>
+    <string name="toast_backup_ok">备份成功（共 %1$d 条原始事件）</string>
+    <string name="toast_backup_fail">备份失败</string>
+    <string name="toast_restore_ok">恢复完成，合并新增 %1$d 条事件</string>
+    <string name="toast_restore_fail">恢复失败：备份文件格式无效</string>
+
+    <string name="dur_hm">%1$d小时%2$d分</string>
+    <string name="dur_ms">%1$d分%2$d秒</string>
+    <string name="dur_s">%1$d秒</string>
+    <string name="sys_screen">系统屏幕</string>
+    <string name="csv_lock_home">仅亮屏/桌面</string>
+    <string name="csv_active">亮屏中</string>
+    <string name="csv_no_data">无数据</string>
+</resources>

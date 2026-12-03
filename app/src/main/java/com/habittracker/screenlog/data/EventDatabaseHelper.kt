@@ -30,7 +30,7 @@ class EventDatabaseHelper private constructor(context: Context) :
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        // Future migrations
+        // Future schema migrations
     }
 
     fun insertEvents(events: List<RawUsageEvent>): Int {
@@ -88,6 +88,27 @@ class EventDatabaseHelper private constructor(context: Context) :
         db.rawQuery("SELECT COUNT(*) FROM $TABLE_EVENTS", null).use { cursor ->
             return if (cursor.moveToFirst()) cursor.getInt(0) else 0
         }
+    }
+
+    fun getAllEvents(): List<RawUsageEvent> {
+        val db = readableDatabase
+        val result = mutableListOf<RawUsageEvent>()
+        db.rawQuery(
+            "SELECT timestamp, event_type, package_name, app_name FROM $TABLE_EVENTS ORDER BY timestamp ASC, id ASC",
+            null
+        ).use { cursor ->
+            while (cursor.moveToNext()) {
+                result.add(
+                    RawUsageEvent(
+                        timestamp = cursor.getLong(0),
+                        eventType = cursor.getInt(1),
+                        packageName = cursor.getString(2),
+                        appName = cursor.getString(3)
+                    )
+                )
+            }
+        }
+        return result
     }
 
     fun getEventsBetween(startMs: Long, endMs: Long): List<RawUsageEvent> {

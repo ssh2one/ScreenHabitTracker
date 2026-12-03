@@ -6,6 +6,7 @@ import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Process
+import com.habittracker.screenlog.R
 
 class UsageLogCollector(private val context: Context) {
 
@@ -39,6 +40,7 @@ class UsageLogCollector(private val context: Context) {
         val usageEvents = usageStatsManager.queryEvents(startTime, now)
         val event = UsageEvents.Event()
         val collected = mutableListOf<RawUsageEvent>()
+        val screenLabel = context.getString(R.string.sys_screen)
 
         while (usageEvents.hasNextEvent()) {
             usageEvents.getNextEvent(event)
@@ -51,7 +53,7 @@ class UsageLogCollector(private val context: Context) {
             ) {
                 val pkg = event.packageName ?: "android"
                 val name = if (type == EventTypes.SCREEN_ON || type == EventTypes.SCREEN_OFF) {
-                    "系统屏幕"
+                    screenLabel
                 } else {
                     resolveAppName(pkg)
                 }

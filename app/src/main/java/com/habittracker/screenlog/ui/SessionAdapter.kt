@@ -1,8 +1,10 @@
 package com.habittracker.screenlog.ui
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.habittracker.screenlog.R
 import com.habittracker.screenlog.data.ScreenSession
 import com.habittracker.screenlog.data.formatDuration
 import com.habittracker.screenlog.databinding.ItemSessionBinding
@@ -42,28 +44,34 @@ class SessionAdapter : RecyclerView.Adapter<SessionAdapter.SessionViewHolder>() 
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(session: ScreenSession) {
+            val ctx = binding.root.context
             val startStr = timeFmt.format(Instant.ofEpochMilli(session.startTime))
             val endStr = if (session.isOngoing) {
-                "使用中"
+                ctx.getString(R.string.session_ongoing)
             } else {
                 timeFmt.format(Instant.ofEpochMilli(session.endTime))
             }
 
             binding.tvTimeRange.text = "$startStr → $endStr"
-            binding.tvDurationBadge.text = formatDuration(session.durationMs)
+            binding.tvDurationBadge.text = formatDuration(ctx, session.durationMs)
+            binding.tvQuickBadge.visibility = if (session.isQuickGlance) View.VISIBLE else View.GONE
 
             val lastApp = session.lastAppBeforeOff
             binding.tvLastApp.text = if (lastApp != null) {
-                "息屏前：${lastApp.appName} (${formatDuration(lastApp.durationMs)})"
+                ctx.getString(
+                    R.string.session_last_app_fmt,
+                    lastApp.appName,
+                    formatDuration(ctx, lastApp.durationMs)
+                )
             } else {
-                "息屏前：仅亮屏 / 桌面查看"
+                ctx.getString(R.string.session_last_app_none)
             }
 
             binding.tvAppBreakdown.text = if (session.appUsages.isEmpty()) {
-                "本次亮屏未打开第三方应用"
+                ctx.getString(R.string.session_no_apps)
             } else {
                 session.appUsages.joinToString("  ·  ") {
-                    "${it.appName} ${formatDuration(it.durationMs)}"
+                    "${it.appName} ${formatDuration(ctx, it.durationMs)}"
                 }
             }
         }
