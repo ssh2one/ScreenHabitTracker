@@ -75,9 +75,9 @@ class UsageLogCollector(private val context: Context) {
             val pm = context.packageManager
             val appInfo = pm.getApplicationInfo(packageName, 0)
             pm.getApplicationLabel(appInfo).toString()
-        } catch (_: PackageManager.NameNotFoundException) {
+        } catch (e: PackageManager.NameNotFoundException) {
             packageName
-        } catch (_: Exception) {
+        } catch (e: Exception) {
             packageName
         }
         appNameCache[packageName] = label

@@ -207,8 +207,7 @@
             android:layout_gravity="center"
             android:gravity="center"
             android:padding="24dp"
-            android:text="该日期暂无亮屏记录
-可点击右上角「同步」拉取系统日志"
+            android:text="该日期暂无亮屏记录\n可点击右上角「同步」拉取系统日志"
             android:textColor="@color/text_secondary"
             android:textSize="14sp"
             android:visibility="gone" />

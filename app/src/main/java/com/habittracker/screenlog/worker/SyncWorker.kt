@@ -18,7 +18,7 @@ class SyncWorker(
         return try {
             UsageLogCollector(applicationContext).syncFromSystem()
             Result.success()
-        } catch (_: Exception) {
+        } catch (e: Exception) {
             Result.retry()
         }
     }

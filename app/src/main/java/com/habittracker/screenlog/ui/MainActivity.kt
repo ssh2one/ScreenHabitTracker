@@ -237,7 +237,7 @@ class MainActivity : AppCompatActivity() {
                         out.write(csvText.toByteArray(Charsets.UTF_8))
                     }
                     true
-                } catch (_: Exception) {
+                } catch (e: Exception) {
                     false
                 }
             }

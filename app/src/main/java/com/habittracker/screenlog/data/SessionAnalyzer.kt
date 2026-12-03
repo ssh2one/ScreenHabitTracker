@@ -186,7 +186,7 @@ class SessionAnalyzer(private val context: Context) {
             val nextOff = rawGaps[i].first
             val nextOn = rawGaps[i].second
             val awakeGapMs = nextOff - curEnd
-            if (awakeGapMs in 0..BRIEF_GLANCE_THRESHOLD_MS) {
+            if (awakeGapMs in 0L..BRIEF_GLANCE_THRESHOLD_MS) {
                 curEnd = nextOn
                 briefCount++
             } else {
@@ -218,7 +218,7 @@ class SessionAnalyzer(private val context: Context) {
             for (info in resolved) {
                 info.activityInfo?.packageName?.let { ignored.add(it) }
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
             // Safe fallback
         }
         return ignored

@@ -9,7 +9,7 @@ import java.util.Locale
 
 object CsvExporter {
 
-    private const val UTF8_BOM = "﻿"
+    private const val UTF8_BOM = "\uFEFF"
     private val dateTimeFmt = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
         .withZone(ZoneId.systemDefault())
     private val shortDateTimeFmt = DateTimeFormatter.ofPattern("MM-dd HH:mm")
@@ -92,9 +92,8 @@ object CsvExporter {
     }
 
     private fun escapeCsv(value: String): String {
-        return if (value.contains(",") || value.contains(""") || value.contains("
-")) {
-            """ + value.replace(""", """") + """
+        return if (value.contains(",") || value.contains("\"") || value.contains("\n")) {
+            "\"" + value.replace("\"", "\"\"") + "\""
         } else {
             value
         }
