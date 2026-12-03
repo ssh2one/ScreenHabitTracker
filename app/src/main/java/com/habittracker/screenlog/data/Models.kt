@@ -10,7 +10,31 @@ object EventTypes {
     const val APP_STOPPED = 23
     const val SCREEN_ON = 15
     const val SCREEN_OFF = 16
+    const val KEYGUARD_HIDDEN = 18
 }
+
+enum class RhythmMode {
+    MODERN,
+    TCM_SEASONAL
+}
+
+enum class SleepTier {
+    IDEAL_GREEN,
+    BUFFER_BLUE,
+    WARN_ORANGE
+}
+
+enum class TcmSeason {
+    SPRING,
+    SUMMER,
+    AUTUMN,
+    WINTER
+}
+
+data class SeasonInfo(
+    val season: TcmSeason,
+    val startTermDate: LocalDate
+)
 
 data class RawUsageEvent(
     val timestamp: Long,
@@ -86,6 +110,19 @@ data class SleepDayPoint(
     val estimate: SleepEstimate?
 )
 
+data class EvaluatedSleepPoint(
+    val date: LocalDate,
+    val estimate: SleepEstimate?,
+    val tier: SleepTier?
+)
+
+data class SleepAverages(
+    val validNights: Int,
+    val avgBedRelHour: Float,
+    val avgWakeRelHour: Float,
+    val avgDurationMs: Long
+)
+
 data class BedtimeCulprit(
     val packageName: String,
     val appName: String,
@@ -95,12 +132,20 @@ data class BedtimeCulprit(
 )
 
 data class InsightsSummary(
+    val startDate: LocalDate,
+    val endDate: LocalDate,
     val todayReport: DailyReport,
-    val sleepHistory7d: List<SleepDayPoint>,
+    val sleepHistory: List<SleepDayPoint>,
+    val sleepAverages: SleepAverages?,
     val hourlyTodayMs: LongArray,
-    val hourly7dAvgMs: LongArray,
-    val totalQuickGlances7d: Int,
+    val hourlyPeriodAvgMs: LongArray,
+    val totalQuickGlancesInRange: Int,
     val bedtimeCulprits: List<BedtimeCulprit>
+)
+
+data class WidgetSnapshot(
+    val todayReport: DailyReport,
+    val lastNightCulprit: AppUsageItem?
 )
 
 fun formatDuration(context: Context, ms: Long): String {

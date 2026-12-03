@@ -7,6 +7,15 @@
     <color name="accent_soft">#133835</color>
     <color name="sleep_bar">#818CF8</color>
     <color name="sleep_bar_track">#222834</color>
+    <color name="sleep_ideal">#4ADE80</color>
+    <color name="sleep_ideal_soft">#143322</color>
+    <color name="sleep_buffer">#60A5FA</color>
+    <color name="sleep_buffer_soft">#172A46</color>
+    <color name="sleep_warn">#FBBF24</color>
+    <color name="sleep_warn_soft">#3B2C12</color>
+    <color name="target_line">#2DD4BF</color>
+    <color name="season_bg">#112A28</color>
+    <color name="season_border">#1F4E4A</color>
     <color name="heat_low">#2A3342</color>
     <color name="heat_mid">#14B8A6</color>
     <color name="heat_high">#2DD4BF</color>

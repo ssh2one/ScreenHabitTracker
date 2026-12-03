@@ -57,14 +57,17 @@ class SessionAdapter : RecyclerView.Adapter<SessionAdapter.SessionViewHolder>() 
             binding.tvQuickBadge.visibility = if (session.isQuickGlance) View.VISIBLE else View.GONE
 
             val lastApp = session.lastAppBeforeOff
-            binding.tvLastApp.text = if (lastApp != null) {
-                ctx.getString(
+            if (lastApp != null) {
+                binding.ivLastAppIcon.visibility = View.VISIBLE
+                binding.ivLastAppIcon.setImageDrawable(AppIconLoader.getIcon(ctx, lastApp.packageName))
+                binding.tvLastApp.text = ctx.getString(
                     R.string.session_last_app_fmt,
                     lastApp.appName,
                     formatDuration(ctx, lastApp.durationMs)
                 )
             } else {
-                ctx.getString(R.string.session_last_app_none)
+                binding.ivLastAppIcon.visibility = View.GONE
+                binding.tvLastApp.text = ctx.getString(R.string.session_last_app_none)
             }
 
             binding.tvAppBreakdown.text = if (session.appUsages.isEmpty()) {

@@ -23,18 +23,49 @@
     <string name="kpi_quick_glances">短摸机 &lt;30秒</string>
     <string name="kpi_quick_pct_fmt">%1$d次 (%2$d%%)</string>
 
+    <string name="range_7d">7天</string>
+    <string name="range_14d">14天</string>
+    <string name="range_30d">30天</string>
+    <string name="range_custom">自定义</string>
+    <string name="range_label_days">近%1$d天</string>
+    <string name="dialog_pick_start">选择开始日期</string>
+    <string name="dialog_pick_end">选择结束日期</string>
+
+    <string name="mode_modern">现代医学</string>
+    <string name="mode_tcm">中医四时</string>
+    <string name="tier_ideal">理想</string>
+    <string name="tier_buffer">过渡</string>
+    <string name="tier_warn">警示</string>
+
+    <string name="season_spring_title">春三月 · 养肝（%1$s 立春起）</string>
+    <string name="season_spring_desc">夜卧早起，广步于庭（参考 22:30–23:00 睡，05:00–06:00 起 · 顺应阳气生发）</string>
+    <string name="season_summer_title">夏三月 · 养心（%1$s 立夏起）</string>
+    <string name="season_summer_desc">夜卧早起，无厌于日（参考 22:30–23:00 睡，05:00–06:00 起 · 昼长夜短、阳气最旺）</string>
+    <string name="season_autumn_title">秋三月 · 养肺（%1$s 立秋起）</string>
+    <string name="season_autumn_desc">早卧早起，与鸡俱兴（参考 21:00–22:00 睡，05:00–06:00 起 · 阳气收敛、天黑即睡）</string>
+    <string name="season_winter_title">冬三月 · 养肾（%1$s 立冬起）</string>
+    <string name="season_winter_desc">早卧晚起，必待日光（参考 21:00–22:00 睡，07:00 后起 · 阳气闭藏、避清晨寒邪）</string>
+
     <string name="card_sleep_trend_title">近 7 天入睡 / 起床波动</string>
-    <string name="card_sleep_trend_sub">前晚 20:00–次日 14:00 最长息屏 · 虚线为 00:00 零点</string>
+    <string name="card_sleep_trend_title_fmt">入睡 / 起床波动（%1$s）</string>
+    <string name="card_sleep_trend_sub_modern">目标入睡虚线 %1$s · 绿≥7.5h达标 · 蓝单达标 · 橙&lt;6h或超点1h</string>
+    <string name="card_sleep_trend_sub_tcm">按当年天文「四立」交节逐日自动匹配黄帝内经四时标尺</string>
+    <string name="sleep_avg_fmt">均睡 %1$s · 均起 %2$s · 均时长 %3$s（%4$d 晚）</string>
+    <string name="sleep_avg_empty">记录夜间数据后将自动汇总区间均值</string>
+    <string name="legend_ideal">理想达标</string>
+    <string name="legend_buffer">过渡缓冲</string>
+    <string name="legend_warn">耗损警示</string>
     <string name="chart_no_sleep_data">连续使用 1–2 晚后即可生成睡眠波动图</string>
 
     <string name="card_heatmap_title">24 小时亮屏分布带</string>
     <string name="card_heatmap_sub">琥珀色柱条代表深夜活跃时段（00:00–05:00）</string>
     <string name="heatmap_mode_today">今日</string>
-    <string name="heatmap_mode_7d">近7日均</string>
+    <string name="heatmap_mode_7d">区间均值</string>
     <string name="heatmap_summary_fmt">最高频时段：%1$02d:00（%2$s） · 30秒内短摸机 %3$d 次</string>
     <string name="heatmap_empty">暂无亮屏分布数据</string>
 
     <string name="card_culprits_title">睡前罪魁祸首榜（近 7 天）</string>
+    <string name="card_culprits_title_fmt">睡前罪魁祸首榜（%1$s）</string>
     <string name="card_culprits_sub">统计每晚入睡前最后 30 分钟停留最久的 App</string>
     <string name="culprits_empty">暂无睡前 30 分钟内的 App 记录</string>
     <string name="culprits_meta_fmt">%1$s · %2$d/%3$d 晚</string>
@@ -53,11 +84,14 @@
     <string name="session_last_app_none">息屏前：仅亮屏 / 桌面查看</string>
     <string name="session_no_apps">本次亮屏未打开第三方应用</string>
 
+    <string name="menu_target_bedtime">设置目标入睡时间（现代模式）</string>
     <string name="menu_language">切换语言 / Language</string>
     <string name="menu_export_csv">导出 CSV（Excel 分析）</string>
     <string name="menu_backup_json">一键备份数据（JSON）</string>
     <string name="menu_restore_json">从备份恢复数据（JSON）</string>
 
+    <string name="dialog_bedtime_title">选择现代模式目标入睡时间</string>
+    <string name="toast_bedtime_saved">目标入睡时间已设为 %1$s</string>
     <string name="dialog_lang_title">选择界面语言</string>
     <string name="lang_system">跟随系统</string>
     <string name="lang_en">English</string>
@@ -72,6 +106,13 @@
     <string name="toast_backup_fail">备份失败</string>
     <string name="toast_restore_ok">恢复完成，合并新增 %1$d 条事件</string>
     <string name="toast_restore_fail">恢复失败：备份文件格式无效</string>
+
+    <string name="widget_desc">展示昨晚睡眠、睡前元凶与今日摸机（零高频轮询）</string>
+    <string name="widget_culprit_fmt">睡前元凶：%1$s（%2$s）</string>
+    <string name="widget_culprit_none">睡前清爽：无明显拖延 App</string>
+    <string name="widget_today_fmt">今日亮屏 %1$d 次 · &lt;30秒 %2$d 次</string>
+    <string name="widget_no_sleep">点右上角刷新同步昨晚睡眠</string>
+    <string name="widget_refresh_cd">刷新小组件</string>
 
     <string name="dur_hm">%1$d小时%2$d分</string>
     <string name="dur_ms">%1$d分%2$d秒</string>

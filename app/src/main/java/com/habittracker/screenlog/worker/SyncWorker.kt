@@ -7,6 +7,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.habittracker.screenlog.data.UsageLogCollector
+import com.habittracker.screenlog.widget.SleepWidgetProvider
 import java.util.concurrent.TimeUnit
 
 class SyncWorker(
@@ -17,6 +18,7 @@ class SyncWorker(
     override suspend fun doWork(): Result {
         return try {
             UsageLogCollector(applicationContext).syncFromSystem()
+            SleepWidgetProvider.updateAllWidgets(applicationContext)
             Result.success()
         } catch (e: Exception) {
             Result.retry()

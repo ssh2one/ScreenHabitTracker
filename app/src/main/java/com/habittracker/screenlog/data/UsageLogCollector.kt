@@ -47,12 +47,16 @@ class UsageLogCollector(private val context: Context) {
             val type = event.eventType
             if (type == EventTypes.SCREEN_ON ||
                 type == EventTypes.SCREEN_OFF ||
+                type == EventTypes.KEYGUARD_HIDDEN ||
                 type == EventTypes.APP_RESUMED ||
                 type == EventTypes.APP_PAUSED ||
                 type == EventTypes.APP_STOPPED
             ) {
                 val pkg = event.packageName ?: "android"
-                val name = if (type == EventTypes.SCREEN_ON || type == EventTypes.SCREEN_OFF) {
+                val name = if (type == EventTypes.SCREEN_ON ||
+                    type == EventTypes.SCREEN_OFF ||
+                    type == EventTypes.KEYGUARD_HIDDEN
+                ) {
                     screenLabel
                 } else {
                     resolveAppName(pkg)

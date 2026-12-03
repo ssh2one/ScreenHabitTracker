@@ -23,18 +23,49 @@
     <string name="kpi_quick_glances">Glances &lt;30s</string>
     <string name="kpi_quick_pct_fmt">%1$d (%2$d%%)</string>
 
+    <string name="range_7d">7D</string>
+    <string name="range_14d">14D</string>
+    <string name="range_30d">30D</string>
+    <string name="range_custom">Custom</string>
+    <string name="range_label_days">%1$dD</string>
+    <string name="dialog_pick_start">Select Start Date</string>
+    <string name="dialog_pick_end">Select End Date</string>
+
+    <string name="mode_modern">Modern</string>
+    <string name="mode_tcm">TCM 4-Season</string>
+    <string name="tier_ideal">Ideal</string>
+    <string name="tier_buffer">Buffer</string>
+    <string name="tier_warn">Warn</string>
+
+    <string name="season_spring_title">Spring · Liver (since %1$s Lichun)</string>
+    <string name="season_spring_desc">Sleep 22:30–23:00, Wake 05:00–06:00 · Follow rising yang energy &amp; morning stretch</string>
+    <string name="season_summer_title">Summer · Heart (since %1$s Lixia)</string>
+    <string name="season_summer_desc">Sleep 22:30–23:00, Wake 05:00–06:00 · Longest days, peak yang, shorter sleep</string>
+    <string name="season_autumn_title">Autumn · Lung (since %1$s Liqiu)</string>
+    <string name="season_autumn_desc">Sleep 21:00–22:00, Wake 05:00–06:00 · Yang converges; sleep at dusk, rise at dawn</string>
+    <string name="season_winter_title">Winter · Kidney (since %1$s Lidong)</string>
+    <string name="season_winter_desc">Sleep 21:00–22:00, Wake after 07:00 · Store yang energy; await sunrise before rising</string>
+
     <string name="card_sleep_trend_title">7-Day Sleep &amp; Wake Rhythm</string>
-    <string name="card_sleep_trend_sub">Overnight longest screen-off (20:00–14:00) · dashed line = 00:00</string>
+    <string name="card_sleep_trend_title_fmt">Sleep &amp; Wake Rhythm (%1$s)</string>
+    <string name="card_sleep_trend_sub_modern">Target bedtime %1$s (dashed) · ≥7.5h ideal, &lt;6h warn</string>
+    <string name="card_sleep_trend_sub_tcm">Auto-scored per day by astronomical solar terms (Lichun/Lixia/Liqiu/Lidong)</string>
+    <string name="sleep_avg_fmt">Avg Bed %1$s · Wake %2$s · Sleep %3$s (%4$d nights)</string>
+    <string name="sleep_avg_empty">Average stats will appear once sleep data is recorded</string>
+    <string name="legend_ideal">Ideal</string>
+    <string name="legend_buffer">Buffer</string>
+    <string name="legend_warn">Warn</string>
     <string name="chart_no_sleep_data">Use for 1–2 nights to visualize sleep rhythm</string>
 
     <string name="card_heatmap_title">24-Hour Screen Activity</string>
     <string name="card_heatmap_sub">Amber bars mark late-night usage (00:00–05:00)</string>
     <string name="heatmap_mode_today">Today</string>
-    <string name="heatmap_mode_7d">7-Day Avg</string>
+    <string name="heatmap_mode_7d">Period Avg</string>
     <string name="heatmap_summary_fmt">Peak hour: %1$02d:00 (%2$s) · Quick glances &lt;30s: %3$d</string>
     <string name="heatmap_empty">No screen activity recorded yet</string>
 
     <string name="card_culprits_title">Bedtime Culprits (Last 7 Days)</string>
+    <string name="card_culprits_title_fmt">Bedtime Culprits (%1$s)</string>
     <string name="card_culprits_sub">Apps used in the final 30 min before sleep</string>
     <string name="culprits_empty">No bedtime app records yet</string>
     <string name="culprits_meta_fmt">%1$s · %2$d/%3$d nights</string>
@@ -53,11 +84,14 @@
     <string name="session_last_app_none">Before off: Lock screen / Home only</string>
     <string name="session_no_apps">No third-party apps opened</string>
 
+    <string name="menu_target_bedtime">Target Bedtime (Modern)</string>
     <string name="menu_language">Language / 语言</string>
     <string name="menu_export_csv">Export CSV (Excel)</string>
     <string name="menu_backup_json">Backup Database (JSON)</string>
     <string name="menu_restore_json">Restore Database (JSON)</string>
 
+    <string name="dialog_bedtime_title">Modern Target Bedtime</string>
+    <string name="toast_bedtime_saved">Target bedtime set to %1$s</string>
     <string name="dialog_lang_title">App Language</string>
     <string name="lang_system">Follow System</string>
     <string name="lang_en">English</string>
@@ -72,6 +106,13 @@
     <string name="toast_backup_fail">Backup failed</string>
     <string name="toast_restore_ok">Restored: +%1$d new events merged</string>
     <string name="toast_restore_fail">Restore failed: invalid backup file</string>
+
+    <string name="widget_desc">Last night sleep, bedtime culprit &amp; today pickups (zero polling)</string>
+    <string name="widget_culprit_fmt">Bedtime: %1$s (%2$s)</string>
+    <string name="widget_culprit_none">Bedtime: Clean night</string>
+    <string name="widget_today_fmt">Today: %1$d pickups · %2$d &lt;30s</string>
+    <string name="widget_no_sleep">Tap refresh to sync sleep</string>
+    <string name="widget_refresh_cd">Refresh widget</string>
 
     <string name="dur_hm">%1$dh %2$dm</string>
     <string name="dur_ms">%1$dm %2$ds</string>

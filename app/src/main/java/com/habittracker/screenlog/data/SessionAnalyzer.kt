@@ -38,40 +38,99 @@ class SessionAnalyzer(private val context: Context) {
         return dbHelper.getAllRecordedDates().map { getDailyReport(it) }
     }
 
-    fun getInsightsSummary(): InsightsSummary {
+    fun getWidgetSnapshot(): WidgetSnapshot {
         val today = LocalDate.now()
-        val last7Dates = (6 downTo 0).map { today.minusDays(it.toLong()) }
-        val reports = last7Dates.map { getDailyReport(it) }
-        val todayReport = reports.last()
+        val todayReport = getDailyReport(today)
+        val topCulprit = todayReport.sleepEstimate?.let { sleep ->
+            val windowEnd = sleep.sleepStartTime
+            val windowStart = windowEnd - BEDTIME_WINDOW_MS
+            val events = dbHelper.getEventsBetween(windowStart - 15 * 60 * 1000L, windowEnd + 5_000L)
+            val usage = extractAppDurationsInWindow(events, windowStart, windowEnd)
+            usage.entries
+                .filter { it.value.second >= 10_000L }
+                .maxByOrNull { it.value.second }
+                ?.let { AppUsageItem(it.key, it.value.first, it.value.second) }
+        }
+        return WidgetSnapshot(todayReport = todayReport, lastNightCulprit = topCulprit)
+    }
+
+    fun getInsightsSummary(
+        startDate: LocalDate = LocalDate.now().minusDays(6),
+        endDate: LocalDate = LocalDate.now()
+    ): InsightsSummary {
+        val today = LocalDate.now()
+        val safeEnd = if (endDate.isAfter(today)) today else endDate
+        val safeStart = if (startDate.isAfter(safeEnd)) safeEnd else startDate
+
+        val dates = mutableListOf<LocalDate>()
+        var cursor = safeStart
+        while (!cursor.isAfter(safeEnd)) {
+            dates.add(cursor)
+            cursor = cursor.plusDays(1)
+        }
+
+        val reports = dates.map { getDailyReport(it) }
+        val todayReport = if (safeEnd == today && reports.isNotEmpty()) {
+            reports.last()
+        } else {
+            getDailyReport(today)
+        }
 
         val sleepHistory = reports.map { SleepDayPoint(it.date, it.sleepEstimate) }
+        val sleepAverages = computeSleepAverages(sleepHistory)
         val hourlyToday = computeHourlyScreenMs(todayReport.sessions, today)
 
-        val hourly7dTotal = LongArray(24)
+        val hourlyRangeTotal = LongArray(24)
         var activeDays = 0
-        var totalQuick7d = 0
+        var totalQuickInRange = 0
         for (r in reports) {
-            totalQuick7d += r.quickGlanceCount
+            totalQuickInRange += r.quickGlanceCount
             if (r.sessions.isNotEmpty()) {
                 activeDays++
                 val dayBuckets = computeHourlyScreenMs(r.sessions, r.date)
                 for (h in 0 until 24) {
-                    hourly7dTotal[h] += dayBuckets[h]
+                    hourlyRangeTotal[h] += dayBuckets[h]
                 }
             }
         }
         val denom = activeDays.coerceAtLeast(1)
-        val hourly7dAvg = LongArray(24) { h -> hourly7dTotal[h] / denom }
+        val hourlyPeriodAvg = LongArray(24) { h -> hourlyRangeTotal[h] / denom }
 
         val culprits = computeBedtimeCulprits(reports)
 
         return InsightsSummary(
+            startDate = safeStart,
+            endDate = safeEnd,
             todayReport = todayReport,
-            sleepHistory7d = sleepHistory,
+            sleepHistory = sleepHistory,
+            sleepAverages = sleepAverages,
             hourlyTodayMs = hourlyToday,
-            hourly7dAvgMs = hourly7dAvg,
-            totalQuickGlances7d = totalQuick7d,
+            hourlyPeriodAvgMs = hourlyPeriodAvg,
+            totalQuickGlancesInRange = totalQuickInRange,
             bedtimeCulprits = culprits
+        )
+    }
+
+    private fun computeSleepAverages(history: List<SleepDayPoint>): SleepAverages? {
+        val zone = ZoneId.systemDefault()
+        var count = 0
+        var sumBed = 0f
+        var sumWake = 0f
+        var sumDur = 0L
+
+        for (pt in history) {
+            val est = pt.estimate ?: continue
+            count++
+            sumBed += SleepRhythmEvaluator.toRelativeHour(est.sleepStartTime, pt.date, zone)
+            sumWake += SleepRhythmEvaluator.toRelativeHour(est.wakeUpTime, pt.date, zone)
+            sumDur += est.durationMs
+        }
+        if (count == 0) return null
+        return SleepAverages(
+            validNights = count,
+            avgBedRelHour = sumBed / count,
+            avgWakeRelHour = sumWake / count,
+            avgDurationMs = sumDur / count
         )
     }
 
@@ -312,20 +371,31 @@ class SessionAnalyzer(private val context: Context) {
         return sessions
     }
 
+    /**
+     * Night sleep estimator enhanced with native KEYGUARD_HIDDEN unlock detection:
+     * - Un-unlocked passive screen wakes <= 90s (e.g. notifications/AOD) are merged silently.
+     * - Brief unlocked glances <= 45s are merged and counted as briefWakeCount.
+     */
     private fun estimateNightSleep(date: LocalDate): SleepEstimate? {
         val zone = ZoneId.systemDefault()
         val windowStart = date.minusDays(1).atTime(20, 0).atZone(zone).toInstant().toEpochMilli()
         val windowEnd = date.atTime(14, 0).atZone(zone).toInstant().toEpochMilli()
         val effectiveEnd = windowEnd.coerceAtMost(System.currentTimeMillis())
 
-        val events = dbHelper.getEventsBetween(windowStart, effectiveEnd)
-            .filter { it.eventType == EventTypes.SCREEN_ON || it.eventType == EventTypes.SCREEN_OFF }
+        val allEvents = dbHelper.getEventsBetween(windowStart, effectiveEnd)
+        val screenEvents = allEvents.filter {
+            it.eventType == EventTypes.SCREEN_ON || it.eventType == EventTypes.SCREEN_OFF
+        }
+        if (screenEvents.isEmpty()) return null
 
-        if (events.isEmpty()) return null
+        val humanActivityTimestamps = allEvents.filter {
+            it.eventType == EventTypes.KEYGUARD_HIDDEN ||
+                (it.eventType == EventTypes.APP_RESUMED && it.packageName !in ignoredPackages)
+        }.map { it.timestamp }
 
         val rawGaps = mutableListOf<Pair<Long, Long>>()
         var lastOff: Long? = null
-        for (e in events) {
+        for (e in screenEvents) {
             if (e.eventType == EventTypes.SCREEN_OFF) {
                 if (lastOff == null) lastOff = e.timestamp
             } else if (e.eventType == EventTypes.SCREEN_ON) {
@@ -335,7 +405,6 @@ class SessionAnalyzer(private val context: Context) {
                 }
             }
         }
-
         if (rawGaps.isEmpty()) return null
 
         val merged = mutableListOf<SleepEstimate>()
@@ -347,7 +416,15 @@ class SessionAnalyzer(private val context: Context) {
             val nextOff = rawGaps[i].first
             val nextOn = rawGaps[i].second
             val awakeGapMs = nextOff - curEnd
-            if (awakeGapMs in 0L..BRIEF_GLANCE_THRESHOLD_MS) {
+            val hadHumanUnlockOrApp = humanActivityTimestamps.any { ts ->
+                ts in (curEnd - 2_000L)..(nextOff + 1_000L)
+            }
+
+            if (!hadHumanUnlockOrApp && awakeGapMs in 0L..PASSIVE_WAKE_MERGE_MS) {
+                // Notification / passive screen wake without unlock -> merge silently
+                curEnd = nextOn
+            } else if (awakeGapMs in 0L..BRIEF_GLANCE_THRESHOLD_MS) {
+                // Brief check of time / phone -> merge and count
                 curEnd = nextOn
                 briefCount++
             } else {
@@ -387,6 +464,7 @@ class SessionAnalyzer(private val context: Context) {
 
     companion object {
         private const val BRIEF_GLANCE_THRESHOLD_MS = 45_000L
+        private const val PASSIVE_WAKE_MERGE_MS = 90_000L
         private const val MIN_SLEEP_DURATION_MS = 2L * 60 * 60 * 1000
         private const val BEDTIME_WINDOW_MS = 30L * 60 * 1000
     }
