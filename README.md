@@ -10,4 +10,3 @@
   - 睡前 30 分钟罪魁祸首 App 榜 + 30 秒内无意识短摸机统计。
 - **内置中英双语切换：** 点击右上角 `⋮` → `切换语言 / Language` 可随时切英文截海外社区测试图。
 - **本地数据资产化：** 一键导出 Excel 友好 CSV（UTF-8 BOM）与 JSON 全量数据库备份/恢复。
-- **固定个人签名：** `app/fixed-personal.keystore` 固化签名，后续 GitHub Actions 升级直接覆盖安装，不丢数据、免重跑 ADB（若未来公开仓库或上架 Google Play，请移除该测试密钥并改用新上传密钥 + GitHub Secrets）。
