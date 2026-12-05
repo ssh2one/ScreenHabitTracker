@@ -15,23 +15,35 @@ android {
         versionName = "2.1.0"
     }
 
+    val keystoreFile = file("release-secret.keystore")
+    val hasCustomSigning = keystoreFile.exists() &&
+        !System.getenv("SIGNING_STORE_PASSWORD").isNullOrBlank() &&
+        !System.getenv("SIGNING_KEY_ALIAS").isNullOrBlank() &&
+        !System.getenv("SIGNING_KEY_PASSWORD").isNullOrBlank()
+
     signingConfigs {
-        create("fixedPersonal") {
-            storeFile = file("fixed-personal.keystore")
-            storePassword = "screenlog2026"
-            keyAlias = "screenlog"
-            keyPassword = "screenlog2026"
-            storeType = "PKCS12"
+        if (hasCustomSigning) {
+            create("secretPersonal") {
+                storeFile = keystoreFile
+                storePassword = System.getenv("SIGNING_STORE_PASSWORD")
+                keyAlias = System.getenv("SIGNING_KEY_ALIAS")
+                keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
+                storeType = "PKCS12"
+            }
         }
     }
 
     buildTypes {
         getByName("debug") {
-            signingConfig = signingConfigs.getByName("fixedPersonal")
+            if (hasCustomSigning) {
+                signingConfig = signingConfigs.getByName("secretPersonal")
+            }
         }
         getByName("release") {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("fixedPersonal")
+            if (hasCustomSigning) {
+                signingConfig = signingConfigs.getByName("secretPersonal")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
