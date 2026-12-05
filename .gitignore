@@ -8,3 +8,7 @@
 .externalNativeBuild
 .cxx
 app/build
+*.keystore
+*.jks
+*.p12
+*.pem
